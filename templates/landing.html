@@ -23,7 +23,7 @@
         </p>
         <div class="hero-actions">
             <a href="{{ url_for('register') }}" class="hero-btn hero-btn-primary">Create free account</a>
-            <a href="{{ url_for('login') }}" class="hero-btn hero-btn-secondary">See how it works</a>
+            <a href="#" class="hero-btn hero-btn-secondary" id="modal-trigger">See how it works</a>
         </div>
     </div>
     <div class="hero-preview">
@@ -100,4 +100,75 @@
     </div>
 </section>
 
+<div id="modal-overlay" class="modal-overlay">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <button type="button" id="modal-close" class="modal-close" aria-label="Close">&times;</button>
+        <h3 id="modal-title" class="modal-title">See how it works</h3>
+        <div id="modal-video" class="modal-video"></div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+(function () {
+    var trigger = document.getElementById('modal-trigger');
+    var overlay = document.getElementById('modal-overlay');
+    var closeBtn = document.getElementById('modal-close');
+    var videoBox = document.getElementById('modal-video');
+
+    // Placeholder YouTube embed URL — replace with the real demo video later.
+    var VIDEO_URL = 'https://www.youtube.com/embed/aqz-KE-bpKQ';
+
+    function openModal() {
+        overlay.classList.add('modal-open');
+        document.body.classList.add('modal-lock');
+
+        // Build the iframe fresh each time the modal opens.
+        var iframe = document.createElement('iframe');
+        iframe.className = 'modal-video-frame';
+        iframe.src = VIDEO_URL;
+        iframe.title = 'Spendly demo video';
+        iframe.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture');
+        iframe.setAttribute('allowfullscreen', '');
+        videoBox.appendChild(iframe);
+    }
+
+    function closeModal() {
+        overlay.classList.remove('modal-open');
+        document.body.classList.remove('modal-lock');
+
+        // Remove the iframe so the video stops playing instead of running
+        // in the background behind the closed modal.
+        while (videoBox.firstChild) {
+            videoBox.removeChild(videoBox.firstChild);
+        }
+    }
+
+    if (trigger) {
+        trigger.addEventListener('click', function (event) {
+            event.preventDefault();
+            openModal();
+        });
+    }
+
+    if (closeBtn) {
+        closeBtn.addEventListener('click', closeModal);
+    }
+
+    overlay.addEventListener('click', function (event) {
+        // Clicking the backdrop (outside the card) closes the modal.
+        if (event.target === overlay) {
+            closeModal();
+        }
+    });
+
+    document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && overlay.classList.contains('modal-open')) {
+            closeModal();
+        }
+    });
+})();
+</script>
 {% endblock %}
