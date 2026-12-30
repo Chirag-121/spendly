@@ -1,0 +1,205 @@
+/* ------------------------------------------------------------------ */
+/* Landing hero (overrides style.css defaults)                         */
+/* ------------------------------------------------------------------ */
+
+.hero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3.5rem;
+    padding: 4.5rem 2rem 4rem;
+    max-width: var(--max-width);
+    margin: 0 auto;
+}
+
+.hero-inner {
+    max-width: 720px;
+    text-align: center;
+}
+
+.hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: #ebf7f0;
+    color: #2f7d52;
+    border: 1px solid #cfe9d8;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: normal;
+    text-transform: none;
+    padding: 0.45rem 1rem;
+    border-radius: 999px;
+    margin-bottom: 1.75rem;
+}
+
+.hero-badge-dot {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background: #3a9b68;
+    flex-shrink: 0;
+}
+
+.hero-title {
+    font-family: var(--font-body);
+    font-size: clamp(2.5rem, 6vw, 4.25rem);
+    font-weight: 700;
+    line-height: 1.12;
+    letter-spacing: -0.03em;
+    color: #111;
+    margin-bottom: 1.5rem;
+}
+
+.hero-title-accent {
+    color: #3c9a6b;
+}
+
+.hero-subtitle {
+    font-size: 1.2rem;
+    color: var(--ink-muted);
+    line-height: 1.65;
+    max-width: 640px;
+    margin: 0 auto 2.25rem;
+}
+
+.hero-actions {
+    display: flex;
+    justify-content: center;
+    gap: 0.75rem;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.hero-btn {
+    display: inline-block;
+    background: #111;
+    color: #fff;
+    padding: 1rem 1.75rem;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 600;
+    text-decoration: none;
+    border: 1px solid #111;
+    transition: background 0.2s, border-color 0.2s;
+}
+
+.hero-btn:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+}
+
+.hero-preview {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.preview-window {
+    width: 100%;
+    max-width: 960px;
+    background: #f2f2f0;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 1.5rem;
+    box-shadow: 0 8px 40px rgba(0, 0, 0, 0.04);
+}
+
+.preview-dots {
+    display: flex;
+    gap: 0.45rem;
+    margin-bottom: 1.1rem;
+}
+
+.preview-dots span {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+}
+
+.preview-dots span:nth-child(1) { background: #e5807d; }
+.preview-dots span:nth-child(2) { background: #ecc36a; }
+.preview-dots span:nth-child(3) { background: #8cc9a5; }
+
+.preview-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.preview-stat {
+    background: #fff;
+    border: 1px solid var(--border-soft);
+    border-radius: 12px;
+    padding: 1.1rem 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    text-align: left;
+}
+
+.preview-stat-label {
+    font-size: 0.85rem;
+    color: var(--ink-muted);
+}
+
+.preview-stat-value {
+    font-size: 1.65rem;
+    font-weight: 700;
+    color: #111;
+    letter-spacing: -0.02em;
+}
+
+.preview-stat-meta {
+    font-size: 0.82rem;
+    color: var(--ink-faint);
+}
+
+.preview-stat-meta-up { color: #d64545; }
+.preview-stat-meta-good { color: #3a9b68; }
+
+.preview-bars {
+    background: #fff;
+    border: 1px solid var(--border-soft);
+    border-radius: 12px;
+    padding: 1.25rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+}
+
+.preview-bar-row {
+    display: grid;
+    grid-template-columns: 64px 1fr;
+    align-items: center;
+    gap: 1rem;
+}
+
+.preview-bar-cat {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: #333;
+}
+
+.preview-bar-track {
+    height: 8px;
+    background: #ececea;
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.preview-bar {
+    height: 100%;
+    border-radius: 999px;
+}
+
+.preview-bar-food { width: 80%; background: #e8a33d; }
+.preview-bar-travel { width: 50%; background: #3f7ed8; }
+.preview-bar-bills { width: 40%; background: #7566d8; }
+
+@media (max-width: 720px) {
+    .preview-stats { grid-template-columns: 1fr; }
+    .hero { padding: 3rem 1.25rem 3rem; gap: 2.5rem; }
+    .preview-window { padding: 1rem; }
+}
